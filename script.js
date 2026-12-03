@@ -1,9 +1,10 @@
-// Portofolio — Wahyu Eko Setiawan
-// Interaksi kecil: menu mobile, smooth-scroll, penanda tautan aktif.
+// Portofolio v2 — Wahyu Eko Setiawan
+// Interaksi: menu mobile, smooth-scroll, nav aktif, reveal on scroll,
+// tab Proyek/Sertifikat, carousel, form kontak (mailto).
 (function () {
   "use strict";
 
-  // --- Menu mobile (hamburger) ---
+  // --- Menu mobile (hamburger di dalam pil) ---
   var toggle = document.getElementById("navToggle");
   var links = document.getElementById("navLinks");
 
@@ -25,8 +26,6 @@
   }
 
   // --- Smooth-scroll untuk semua tautan jangkar ---
-  // (CSS scroll-behavior sudah menangani ini di browser modern;
-  //  handler ini memastikan perilaku yang sama di browser lama.)
   document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
     anchor.addEventListener("click", function (event) {
       var target = document.querySelector(anchor.getAttribute("href"));
@@ -44,7 +43,7 @@
   }).filter(Boolean);
 
   if ("IntersectionObserver" in window && sections.length > 0) {
-    var observer = new IntersectionObserver(
+    var navObserver = new IntersectionObserver(
       function (entries) {
         entries.forEach(function (entry) {
           if (!entry.isIntersecting) return;
@@ -57,7 +56,118 @@
       { rootMargin: "-40% 0px -55% 0px" }
     );
     sections.forEach(function (section) {
-      observer.observe(section);
+      navObserver.observe(section);
+    });
+  }
+
+  // --- Reveal on scroll ---
+  var revealEls = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window && revealEls.length > 0) {
+    var revealObserver = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    revealEls.forEach(function (el) {
+      revealObserver.observe(el);
+    });
+  } else {
+    revealEls.forEach(function (el) {
+      el.classList.add("visible");
+    });
+  }
+
+  // --- Tab Proyek / Sertifikat ---
+  var tabProyek = document.getElementById("tabProyek");
+  var tabSertifikat = document.getElementById("tabSertifikat");
+  var panelProyek = document.getElementById("panelProyek");
+  var panelSertifikat = document.getElementById("panelSertifikat");
+  var prevBtn = document.getElementById("prevBtn");
+  var nextBtn = document.getElementById("nextBtn");
+
+  function activePanel() {
+    return panelSertifikat.classList.contains("hidden")
+      ? panelProyek
+      : panelSertifikat;
+  }
+
+  function selectTab(which) {
+    var proyek = which === "proyek";
+    tabProyek.classList.toggle("active", proyek);
+    tabProyek.setAttribute("aria-selected", proyek ? "true" : "false");
+    tabSertifikat.classList.toggle("active", !proyek);
+    tabSertifikat.setAttribute("aria-selected", !proyek ? "true" : "false");
+    panelProyek.classList.toggle("hidden", !proyek);
+    panelSertifikat.classList.toggle("hidden", proyek);
+    // Panel yang ditampilkan harus langsung terlihat (tidak menunggu observer)
+    (proyek ? panelProyek : panelSertifikat).classList.add("visible");
+    updateArrows();
+  }
+
+  if (tabProyek && tabSertifikat) {
+    tabProyek.addEventListener("click", function () {
+      selectTab("proyek");
+    });
+    tabSertifikat.addEventListener("click", function () {
+      selectTab("sertifikat");
+    });
+  }
+
+  // --- Carousel: panah geser satu kartu ---
+  function cardStep(panel) {
+    var card = panel.querySelector(".card");
+    if (!card) return 300;
+    return card.offsetWidth + 24; // lebar kartu + gap
+  }
+
+  function updateArrows() {
+    var panel = activePanel();
+    if (!panel || !prevBtn || !nextBtn) return;
+    var maxScroll = panel.scrollWidth - panel.clientWidth;
+    prevBtn.disabled = panel.scrollLeft <= 4;
+    nextBtn.disabled = panel.scrollLeft >= maxScroll - 4;
+  }
+
+  if (prevBtn && nextBtn) {
+    prevBtn.addEventListener("click", function () {
+      var panel = activePanel();
+      panel.scrollBy({ left: -cardStep(panel), behavior: "smooth" });
+    });
+    nextBtn.addEventListener("click", function () {
+      var panel = activePanel();
+      panel.scrollBy({ left: cardStep(panel), behavior: "smooth" });
+    });
+    [panelProyek, panelSertifikat].forEach(function (panel) {
+      if (panel) panel.addEventListener("scroll", updateArrows, { passive: true });
+    });
+    window.addEventListener("resize", updateArrows);
+    updateArrows();
+  }
+
+  // --- Form kontak: kirim lewat mailto (situs statis, tanpa backend) ---
+  var form = document.getElementById("contactForm");
+  if (form) {
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+      var nama = document.getElementById("nama").value.trim();
+      var email = document.getElementById("email").value.trim();
+      var pesan = document.getElementById("pesan").value.trim();
+      var subject = encodeURIComponent("Pesan dari " + nama + " — Portofolio");
+      var body = encodeURIComponent(
+        "Nama: " + nama + "\nEmail: " + email + "\n\n" + pesan
+      );
+      window.location.href =
+        "mailto:Wahyuekosetiawan18@gmail.com?subject=" + subject + "&body=" + body;
     });
   }
 })();

@@ -6,129 +6,195 @@
   <meta name="description" content="Portofolio Wahyu Eko Setiawan — Mahasiswa Sistem Informasi Universitas Pamulang, fokus analisis data dengan fondasi web development.">
   <title>Wahyu Eko Setiawan — Portofolio</title>
   <link rel="stylesheet" href="style.css">
+  <noscript><style>.reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
 </head>
 <body>
 
-  <!-- Navigasi -->
-  <header class="nav">
-    <div class="container nav-inner">
-      <a href="#beranda" class="brand">Wahyu Eko Setiawan</a>
+  <!-- Navigasi pil mengambang -->
+  <header class="nav-wrap">
+    <nav class="pill-nav" aria-label="Navigasi utama">
+      <a href="#beranda" class="pill-brand" aria-label="Ke beranda">WES</a>
       <button class="nav-toggle" id="navToggle" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="navLinks">
         <span></span><span></span><span></span>
       </button>
-      <nav class="nav-links" id="navLinks" aria-label="Navigasi utama">
+      <div class="nav-links" id="navLinks">
+        <a href="#beranda" class="active">Home</a>
         <a href="#tentang">Tentang</a>
         <a href="#proyek">Proyek</a>
-        <a href="#skill">Skill</a>
-        <a href="#sertifikat">Sertifikat</a>
         <a href="#kontak">Kontak</a>
-      </nav>
-    </div>
+      </div>
+    </nav>
   </header>
 
   <!-- Hero -->
   <section class="hero" id="beranda">
     <div class="container hero-inner">
-      <p class="eyebrow">Portofolio</p>
-      <h1>Wahyu Eko Setiawan</h1>
-      <p class="tagline">Mahasiswa Sistem Informasi — Data &amp; Web</p>
-      <p class="hero-sub">Mahasiswa Sistem Informasi Universitas Pamulang, fokus ke analisis data dengan fondasi web development.</p>
+      <p class="eyebrow"><span class="dot"></span> Portofolio &middot; 2026</p>
+      <h1>Wahyu Eko<br>Setiawan<span class="accent-dot">.</span></h1>
+      <p class="tagline">Data dulu, <em>web</em> sebagai fondasi.</p>
+      <p class="hero-sub">Mahasiswa Sistem Informasi Universitas Pamulang, fokus ke analisis data — SQL, dashboard, dan prediksi — dengan web development sebagai fondasi.</p>
       <div class="hero-actions">
         <a href="#proyek" class="btn btn-primary">Lihat Proyek</a>
         <a href="#kontak" class="btn btn-outline">Hubungi Saya</a>
       </div>
+      <a href="#tentang" class="scroll-hint" aria-label="Gulir ke bawah">Gulir ke bawah <span class="scroll-arrow" aria-hidden="true"></span></a>
     </div>
   </section>
 
   <!-- Tentang Saya -->
   <section class="section" id="tentang">
     <div class="container">
-      <h2 class="section-title">Tentang Saya</h2>
-      <p class="about-text">Saya Wahyu Eko Setiawan, mahasiswa Sistem Informasi Universitas Pamulang semester 5. Saya tertarik pada analisis data — SQL, dashboard, dan prediksi — dengan web development sebagai fondasi. Saat ini saya menyiapkan diri untuk magang di bidang data.</p>
-    </div>
-  </section>
-
-  <!-- Proyek -->
-  <section class="section section-soft" id="proyek">
-    <div class="container">
-      <h2 class="section-title">Proyek</h2>
-      <div class="grid-2">
-        <article class="card">
-          <h3>FinSight — Dashboard Keuangan Pribadi</h3>
-          <p>Dashboard keuangan pribadi berbasis Flask dan SQLite dengan tiga metode prediksi (Moving Average, Linear Regression, Exponential Smoothing) plus perbandingan backtest MAE/RMSE/MAPE.</p>
-          <a class="card-link" href="https://github.com/Wahyuekosetiawan/DashboardKeuangan" target="_blank" rel="noopener">github.com/<wbr>Wahyuekosetiawan/<wbr>DashboardKeuangan</a>
-        </article>
-        <article class="card">
-          <h3>Dashboard Penjualan Metabase</h3>
-          <p>Dashboard penjualan di atas PostgreSQL dengan 7 pertanyaan: total penjualan, total transaksi, total unit terjual, penjualan bulanan, penjualan per kategori, top 10 produk, dan status stok.</p>
-          <span class="card-label">PostgreSQL · Metabase</span>
-        </article>
+      <p class="section-eyebrow reveal">Tentang Saya</p>
+      <h2 class="section-title reveal">Mahasiswa yang<br>suka ngulik data.</h2>
+      <div class="about-grid reveal">
+        <figure class="about-photo">
+          <img src="images/eko.png" alt="Foto Wahyu Eko Setiawan">
+        </figure>
+        <div class="about-content">
+          <p class="about-text">Saya Wahyu Eko Setiawan, mahasiswa Sistem Informasi Universitas Pamulang semester 5. Saya tertarik pada analisis data — SQL, dashboard, dan prediksi — dengan web development sebagai fondasi. Saat ini saya menyiapkan diri untuk magang di bidang data.</p>
+          <ul class="chips">
+            <li>Python</li>
+            <li>SQL</li>
+            <li>Excel</li>
+            <li>Metabase</li>
+            <li>Flask</li>
+            <li>Analisis Data</li>
+            <li>Dashboard</li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Skill -->
-  <section class="section" id="skill">
+  <!-- Karya: Proyek & Sertifikat -->
+  <section class="section section-soft" id="proyek">
     <div class="container">
-      <h2 class="section-title">Skill</h2>
-      <ul class="chips">
-        <li>Python</li>
-        <li>SQL</li>
-        <li>Excel</li>
-        <li>Metabase</li>
-        <li>Flask</li>
-        <li>Analisis Data</li>
-        <li>Dashboard</li>
-      </ul>
-    </div>
-  </section>
+      <div class="section-head reveal">
+        <div>
+          <p class="section-eyebrow">Karya Saya</p>
+          <h2 class="section-title">Proyek &amp;<br>Sertifikat.</h2>
+        </div>
+        <div class="carousel-nav" aria-label="Geser kartu">
+          <button class="arrow" id="prevBtn" type="button" aria-label="Kartu sebelumnya">&larr;</button>
+          <button class="arrow" id="nextBtn" type="button" aria-label="Kartu berikutnya">&rarr;</button>
+        </div>
+      </div>
 
-  <!-- Sertifikat -->
-  <section class="section section-soft" id="sertifikat">
-    <div class="container">
-      <h2 class="section-title">Sertifikat</h2>
-      <div class="grid-3">
+      <div class="tabs reveal" role="tablist" aria-label="Jenis karya">
+        <button class="tab active" id="tabProyek" type="button" role="tab" aria-selected="true" aria-controls="panelProyek">Proyek</button>
+        <button class="tab" id="tabSertifikat" type="button" role="tab" aria-selected="false" aria-controls="panelSertifikat">Sertifikat</button>
+      </div>
+
+      <!-- Panel Proyek -->
+      <div class="carousel reveal" id="panelProyek" role="tabpanel" aria-labelledby="tabProyek">
         <article class="card">
+          <p class="card-num" aria-hidden="true">01</p>
+          <h3>FinSight — Dashboard Keuangan Pribadi</h3>
+          <p>Dashboard keuangan pribadi berbasis Flask dan SQLite dengan tiga metode prediksi (Moving Average, Linear Regression, Exponential Smoothing) plus perbandingan backtest MAE/RMSE/MAPE.</p>
+          <ul class="card-tags">
+            <li>Flask</li>
+            <li>SQLite</li>
+            <li>Bootstrap</li>
+            <li>Chart.js</li>
+          </ul>
+          <a class="card-link" href="https://github.com/Wahyuekosetiawan/DashboardKeuangan" target="_blank" rel="noopener">github.com/<wbr>Wahyuekosetiawan/<wbr>DashboardKeuangan</a>
+        </article>
+        <article class="card">
+          <p class="card-num" aria-hidden="true">02</p>
+          <h3>Dashboard Penjualan Metabase</h3>
+          <p>Dashboard penjualan di atas PostgreSQL dengan 7 pertanyaan: Q01 Total Penjualan, Q02 Total Transaksi, Q03 Total Unit Terjual, Q04 Penjualan Bulanan, Q05 Penjualan per Kategori, Q06 Top 10 Produk, dan Q07 Status Stok.</p>
+          <ul class="card-tags">
+            <li>PostgreSQL</li>
+            <li>Metabase</li>
+            <li>Dashboard</li>
+          </ul>
+          <span class="card-label">PostgreSQL &middot; Metabase</span>
+        </article>
+      </div>
+
+      <!-- Panel Sertifikat -->
+      <div class="carousel reveal hidden" id="panelSertifikat" role="tabpanel" aria-labelledby="tabSertifikat">
+        <article class="card cert-card">
+          <p class="card-num" aria-hidden="true">01</p>
+          <a href="https://www.dicoding.com/certificates/NVP7J83ROXR0" target="_blank" rel="noopener" aria-label="Lihat sertifikat Belajar Dasar AI di Dicoding">
+            <img class="cert-img" src="images/sertifikat-ai.jpg" alt="Sertifikat Belajar Dasar AI — Dicoding, atas nama Wahyu Eko Setiawan">
+          </a>
           <p class="cert-org">Dicoding</p>
           <h3>Belajar Dasar AI</h3>
+          <p class="cert-note">Lulus 27 September 2025 &middot; ID NVP7J83ROXR0</p>
+          <a class="card-link" href="https://www.dicoding.com/certificates/NVP7J83ROXR0" target="_blank" rel="noopener">Lihat Sertifikat</a>
         </article>
-        <article class="card">
+        <article class="card cert-card">
+          <p class="card-num" aria-hidden="true">02</p>
+          <a href="https://www.dicoding.com/certificates/2VX35R46JPYQ" target="_blank" rel="noopener" aria-label="Lihat sertifikat Belajar Dasar Data Science di Dicoding">
+            <img class="cert-img" src="images/sertifikat-data-science.jpg" alt="Sertifikat Belajar Dasar Data Science — Dicoding, atas nama Wahyu Eko Setiawan">
+          </a>
           <p class="cert-org">Dicoding</p>
           <h3>Belajar Dasar Data Science</h3>
+          <p class="cert-note">Lulus 6 Oktober 2025 &middot; ID 2VX35R46JPYQ</p>
+          <a class="card-link" href="https://www.dicoding.com/certificates/2VX35R46JPYQ" target="_blank" rel="noopener">Lihat Sertifikat</a>
         </article>
-        <article class="card">
+        <article class="card cert-card">
+          <p class="card-num" aria-hidden="true">03</p>
+          <a href="https://www.dicoding.com/certificates/72ZDK09EVPYW" target="_blank" rel="noopener" aria-label="Lihat sertifikat Belajar Dasar SQL di Dicoding">
+            <img class="cert-img" src="images/sertifikat-sql.jpg" alt="Sertifikat Belajar Dasar SQL — Dicoding, atas nama Wahyu Eko Setiawan">
+          </a>
           <p class="cert-org">Dicoding</p>
           <h3>Belajar Dasar SQL</h3>
+          <p class="cert-note">Lulus 11 Oktober 2025 &middot; ID 72ZDK09EVPYW</p>
+          <a class="card-link" href="https://www.dicoding.com/certificates/72ZDK09EVPYW" target="_blank" rel="noopener">Lihat Sertifikat</a>
         </article>
       </div>
     </div>
   </section>
 
   <!-- Kontak -->
-  <section class="contact" id="kontak">
+  <section class="section" id="kontak">
     <div class="container">
-      <h2 class="contact-title">Kontak</h2>
-      <dl class="contact-rows">
-        <div class="contact-row">
-          <dt>Email</dt>
-          <dd><a href="mailto:Wahyuekosetiawan18@gmail.com">Wahyuekosetiawan18@gmail.com</a></dd>
-        </div>
-        <div class="contact-row">
-          <dt>LinkedIn</dt>
-          <dd><a href="https://www.linkedin.com/in/wahyu-eko-setiawan-564227302" target="_blank" rel="noopener">linkedin.com/in/<wbr>wahyu-eko-setiawan-564227302</a></dd>
-        </div>
-        <div class="contact-row">
-          <dt>GitHub</dt>
-          <dd><a href="https://github.com/Wahyuekosetiawan" target="_blank" rel="noopener">github.com/Wahyuekosetiawan</a></dd>
-        </div>
-      </dl>
+      <p class="section-eyebrow reveal">Kontak</p>
+      <h2 class="section-title reveal">Mari ngobrol.</h2>
+      <p class="contact-sub reveal">Punya tawaran magang, proyek, atau sekadar mau diskusi soal data? Kirim pesan lewat form ini — pesanmu akan terbuka di aplikasi email kamu, lalu terkirim ke saya.</p>
+
+      <div class="contact-grid">
+        <form class="contact-form reveal" id="contactForm" novalidate>
+          <label for="nama">Nama</label>
+          <input type="text" id="nama" name="nama" placeholder="Nama kamu" required>
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="email@contoh.com" required>
+          <label for="pesan">Pesan</label>
+          <textarea id="pesan" name="pesan" rows="5" placeholder="Tulis pesanmu di sini&hellip;" required></textarea>
+          <button type="submit" class="btn btn-primary">Kirim Pesan</button>
+          <p class="form-note">Form ini membuka aplikasi email kamu (mailto). Tidak ada data yang disimpan di situs ini.</p>
+        </form>
+
+        <ul class="social-list reveal">
+          <li>
+            <a href="mailto:Wahyuekosetiawan18@gmail.com">
+              <span class="social-label">Email</span>
+              <span class="social-value">Wahyuekosetiawan18@gmail.com</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.linkedin.com/in/wahyu-eko-setiawan-564227302" target="_blank" rel="noopener">
+              <span class="social-label">LinkedIn</span>
+              <span class="social-value">linkedin.com/in/<wbr>wahyu-eko-setiawan-564227302</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://github.com/Wahyuekosetiawan" target="_blank" rel="noopener">
+              <span class="social-label">GitHub</span>
+              <span class="social-value">github.com/<wbr>Wahyuekosetiawan</span>
+            </a>
+          </li>
+        </ul>
+      </div>
     </div>
   </section>
 
   <!-- Footer -->
   <footer class="footer">
     <div class="container">
-      <p>&copy; 2026 Wahyu Eko Setiawan</p>
+      <p>&copy; 2026 Wahyu Eko Setiawan &middot; Dibuat dengan HTML, CSS, dan JavaScript.</p>
     </div>
   </footer>
 
