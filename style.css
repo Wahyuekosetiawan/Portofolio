@@ -9,8 +9,10 @@
   --paper: #faf6ef; /* krem kertas */
   --paper-card: #fffdf8; /* krem kartu (tint paper) */
   --ink: #211a15; /* tinta nyaris-hitam */
-  --accent: #e85d2f; /* oranye bata */
-  --ink-60: rgba(33, 26, 21, 0.6);
+  --accent: #e85d2f; /* oranye bata cerah — HANYA dekoratif (blob, titik, garis, teks besar) */
+  --accent-strong: #c2410c; /* oranye bata gelap — teks kecil & tombol (kontras 4.8:1 di atas krem) */
+  --accent-deep: #9a3412; /* lebih gelap lagi — hover & teks di atas tint (kontras 5.9:1) */
+  --ink-60: rgba(33, 26, 21, 0.68); /* dinaikkan dari 0.6 agar lolos kontras 4.5:1 */
   --ink-40: rgba(33, 26, 21, 0.4);
   --ink-12: rgba(33, 26, 21, 0.12);
   --ink-08: rgba(33, 26, 21, 0.08);
@@ -83,7 +85,7 @@ a {
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: var(--accent);
+  background: var(--accent-strong);
   color: var(--paper);
   font-size: 15px;
   font-weight: 800;
@@ -113,7 +115,7 @@ a {
 }
 
 .nav-links a.active {
-  background: var(--accent);
+  background: var(--accent-strong);
   color: var(--paper);
 }
 
@@ -174,7 +176,7 @@ a {
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--accent-strong);
   margin-bottom: 28px;
 }
 
@@ -244,13 +246,13 @@ a {
 }
 
 .btn-primary {
-  background: var(--accent);
+  background: var(--accent-strong);
   color: var(--paper);
-  box-shadow: 0 8px 20px rgba(232, 93, 47, 0.35);
+  box-shadow: 0 8px 20px rgba(194, 65, 12, 0.35);
 }
 
 .btn-primary:hover {
-  background: #d14f24;
+  background: var(--accent-deep);
 }
 
 .btn-outline {
@@ -271,7 +273,7 @@ a {
   margin-top: 64px;
   font-size: 14px;
   font-weight: 600;
-  color: var(--ink-40);
+  color: var(--ink-60);
   transition: color 0.2s ease;
 }
 
@@ -284,7 +286,7 @@ a {
 }
 
 .scroll-hint:hover {
-  color: var(--accent);
+  color: var(--accent-strong);
 }
 
 /* ---------- Section umum ---------- */
@@ -304,7 +306,7 @@ a {
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--accent-strong);
   margin-bottom: 16px;
 }
 
@@ -397,7 +399,7 @@ a {
 
 .chips li {
   background: var(--accent-12);
-  color: var(--accent);
+  color: var(--accent-deep);
   font-size: 15px;
   font-weight: 700;
   padding: 10px 20px;
@@ -439,9 +441,9 @@ a {
 }
 
 .tab.active {
-  background: var(--accent);
+  background: var(--accent-strong);
   color: var(--paper);
-  box-shadow: 0 4px 12px rgba(232, 93, 47, 0.35);
+  box-shadow: 0 4px 12px rgba(194, 65, 12, 0.35);
 }
 
 /* ---------- Carousel ---------- */
@@ -465,8 +467,8 @@ a {
 }
 
 .arrow:hover {
-  background: var(--accent);
-  border-color: var(--accent);
+  background: var(--accent-strong);
+  border-color: var(--accent-strong);
   color: var(--paper);
   transform: translateY(-2px);
 }
@@ -564,7 +566,7 @@ a {
   margin-top: 22px;
   font-size: 15px;
   font-weight: 700;
-  color: var(--accent);
+  color: var(--accent-strong);
   overflow-wrap: anywhere;
 }
 
@@ -577,7 +579,7 @@ a {
   font-weight: 700;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--accent-strong);
   margin-bottom: 10px;
 }
 
@@ -658,7 +660,7 @@ a {
   margin-top: 14px;
   font-size: 13px;
   line-height: 1.6;
-  color: var(--ink-40);
+  color: var(--ink-60);
 }
 
 .social-list {
@@ -691,7 +693,7 @@ a {
   font-weight: 700;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--accent-strong);
   margin-bottom: 6px;
 }
 
@@ -706,7 +708,7 @@ a {
 .footer {
   padding: 32px 0 40px;
   text-align: center;
-  color: var(--ink-40);
+  color: var(--ink-60);
   font-size: 14px;
   border-top: 1px solid var(--ink-08);
 }
